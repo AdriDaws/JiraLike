@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+  </Folder>
+  <Project Path="JiraLike.API/JiraLike.API.csproj" />
+  <Project Path="JiraLike.Application/JiraLike.Application.csproj" />
+  <Project Path="JiraLike.Domain/JiraLike.Domain.csproj" />
+  <Project Path="JiraLike.Infrastructure/JiraLike.Infrastructure.csproj" />
+</Solution>
