@@ -1,6 +1,6 @@
 ﻿namespace JiraLike.Domain.Enums;
 
-internal enum TicketPriorityLevel
+public enum TicketPriorityLevel
 {
     Low,
     Medium,

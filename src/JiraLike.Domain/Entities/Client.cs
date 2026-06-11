@@ -16,7 +16,20 @@ internal class Client
         Id = Guid.NewGuid();
         CreatedAt = DateTime.Now;
         UpdatedAt = CreatedAt;
+        Name = name ?? throw new ArgumentNullException(nameof(name));
+        Email = email ?? throw new ArgumentNullException(nameof(email));
+    }
+
+    public void Update(string name, string email)
+    {
+        if (string.IsNullOrEmpty(name))
+            throw new ArgumentNullException(nameof(name));
+
+        if (string.IsNullOrEmpty(email))
+            throw new ArgumentNullException(nameof(email));
+
         Name = name;
         Email = email;
+        UpdatedAt = DateTime.Now;
     }
 }

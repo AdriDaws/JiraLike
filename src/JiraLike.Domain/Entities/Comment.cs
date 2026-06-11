@@ -21,6 +21,15 @@ internal class Comment
         TicketId = ticketId;
         UserId = userId;
         PreviousCommentId = previousCommentId;
+        Content = content ?? throw new ArgumentNullException(nameof(content));
+    }
+
+    public void Update(string content)
+    {
+        if (string.IsNullOrEmpty(content))
+            throw new ArgumentNullException(nameof(content));
+
         Content = content;
+        UpdatedAt = DateTime.Now;
     }
 }
