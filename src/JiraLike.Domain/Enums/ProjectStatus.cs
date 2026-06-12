@@ -1,10 +1,10 @@
 ﻿namespace JiraLike.Domain.Enums;
 
-internal enum ProjectStatus
+public enum ProjectStatus
 {
     Todo,
     InProgress,
     Done,
     Blocked,
-    Canceled
+    Cancelled
 }
