@@ -18,7 +18,7 @@ internal class Ticket
     public Ticket(Guid projectId, Guid assignedUserId, Guid authorId, string title, string description, TicketPriorityLevel ticketPriorityLevel)
     {
         Id = Guid.NewGuid();
-        CreatedAt = DateTime.Now;
+        CreatedAt = DateTime.UtcNow;
         UpdatedAt = CreatedAt;
         ProjectId = projectId;
         AssignedUserId = assignedUserId;
@@ -39,13 +39,13 @@ internal class Ticket
 
         Title = title;
         Description = description;
-        UpdatedAt = DateTime.Now;
+        UpdatedAt = DateTime.UtcNow;
     }
 
     public void UpdatePriorityLevel(TicketPriorityLevel priorityLevel)
     {
         PriorityLevel = priorityLevel;
-        UpdatedAt = DateTime.Now;
+        UpdatedAt = DateTime.UtcNow;
     }
 
     public void UpdateStatus(TicketStatus status)
@@ -54,12 +54,12 @@ internal class Ticket
             throw new ArgumentException("Ticket status cannot be changed from done or cancelled");
 
         Status = status;
-        UpdatedAt = DateTime.Now;
+        UpdatedAt = DateTime.UtcNow;
     }
 
     public void UpdateAssignedUserId(Guid assignedUserId)
     {
         AssignedUserId = assignedUserId;
-        UpdatedAt = DateTime.Now;
+        UpdatedAt = DateTime.UtcNow;
     }
 }

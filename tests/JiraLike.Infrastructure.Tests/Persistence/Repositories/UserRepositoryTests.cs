@@ -2,6 +2,7 @@
 using JiraLike.Domain.Entities;
 using JiraLike.Domain.Enums;
 using JiraLike.Infrastructure.Persistence.Repositories;
+using Microsoft.EntityFrameworkCore;
 using Npgsql;
 
 namespace JiraLike.Infrastructure.Tests.Persistence.Repositories;
@@ -43,11 +44,46 @@ public class UserRepositoryTests : InfrastructureTestBase
     }
 
     [Fact]
+    public async Task AddAsync_ThenGetById_ReturnsUser()
+    {
+        var repository = CreateRepository();
+        var user = CreateUser();
+
+        await repository.AddAsync(user);
+        await Context.SaveChangesAsync();
+
+        var found = await repository.GetByIdAsync(user.Id);
+
+        found.Should().NotBeNull();
+        found!.Username.Should().Be(user.Username);
+    }
+
+    [Fact]
+    public async Task GetByUsername_WhenNotFound_ReturnsNull()
+    {
+        var repository = CreateRepository();
+
+        var found = await repository.GetByUsernameAsync("missing");
+
+        found.Should().BeNull();
+    }
+
+    [Fact]
     public async Task GetByEmail_WhenNotFound_ReturnsNull()
     {
         var repository = CreateRepository();
 
         var found = await repository.GetByEmailAsync("missing@example.com");
+
+        found.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task GetById_WhenNotFound_ReturnsNull()
+    {
+        var repository = CreateRepository();
+
+        var found = await repository.GetByIdAsync(Guid.NewGuid());
 
         found.Should().BeNull();
     }
@@ -64,6 +100,46 @@ public class UserRepositoryTests : InfrastructureTestBase
 
         var act = async () => await Context.SaveChangesAsync();
 
-        await act.Should().ThrowAsync<NpgsqlException>();
+        var exception = await act.Should().ThrowAsync<DbUpdateException>();
+        exception.Which.InnerException.Should().BeOfType<PostgresException>();
+    }
+
+    [Fact]
+    public async Task GetAllAsync_ThenReturnUsers()
+    {
+        var repository = CreateRepository();
+        var users = new List<User>
+        {
+            CreateUser("john", "john@example.com"),
+            CreateUser("jane", "jane@example.com"),
+        };
+
+        await repository.AddAsync(users[0]);
+        await repository.AddAsync(users[1]);
+
+        await Context.SaveChangesAsync();
+
+        var found = await repository.GetAllAsync();
+
+        found.Should().NotBeNull();
+        found!.Should().HaveCount(2);
+        found!.Should().BeEquivalentTo(users);
+    }
+
+    [Fact]
+    public async Task Remove_ThenGetById_ReturnsNull()
+    {
+        var repository = CreateRepository();
+        var user = CreateUser();
+
+        await repository.AddAsync(user);
+        await Context.SaveChangesAsync();
+
+        repository.Remove(user);
+        await Context.SaveChangesAsync();
+
+        var found = await repository.GetByIdAsync(user.Id);
+
+        found.Should().BeNull();
     }
 }

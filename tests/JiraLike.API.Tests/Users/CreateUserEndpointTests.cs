@@ -6,34 +6,27 @@ using JiraLike.Domain.Enums;
 
 namespace JiraLike.API.Tests.Users;
 
-public class CreateUserEndpointTests : IClassFixture<CustomWebApplicationFactory>
+public class CreateUserEndpointTests(CustomWebApplicationFactory factory) : ApiTestBase(factory)
 {
-    private readonly HttpClient _client;
-
-    public CreateUserEndpointTests(CustomWebApplicationFactory factory)
-    {
-        _client = factory.CreateClient();
-    }
-
     [Fact]
     public async Task PostUser_WhenValid_ReturnsCreated()
     {
         var body = new
         {
-            username = "john",
-            email = "john@example.com",
+            username = "newuser",
+            email = "newuser@example.com",
             password = "Password1!",
             role = UserRole.Developer
         };
 
-        var response = await _client.PostAsJsonAsync("/User", body);
+        var response = await Client.PostAsJsonAsync("/User", body);
 
         response.StatusCode.Should().Be(HttpStatusCode.Created);
 
         var user = await response.Content.ReadFromJsonAsync<UserDto>();
         user.Should().NotBeNull();
-        user!.Username.Should().Be("john");
-        user.Email.Should().Be("john@example.com");
+        user!.Username.Should().Be("newuser");
+        user.Email.Should().Be("newuser@example.com");
     }
 
     [Fact]
@@ -47,7 +40,7 @@ public class CreateUserEndpointTests : IClassFixture<CustomWebApplicationFactory
             role = UserRole.Developer
         };
 
-        await _client.PostAsJsonAsync("/User", body);
+        await Client.PostAsJsonAsync("/User", body);
 
         var duplicate = new
         {
@@ -57,7 +50,7 @@ public class CreateUserEndpointTests : IClassFixture<CustomWebApplicationFactory
             role = UserRole.Developer
         };
 
-        var response = await _client.PostAsJsonAsync("/User", duplicate);
+        var response = await Client.PostAsJsonAsync("/User", duplicate);
 
         response.StatusCode.Should().Be(HttpStatusCode.Conflict);
     }
@@ -73,7 +66,7 @@ public class CreateUserEndpointTests : IClassFixture<CustomWebApplicationFactory
             role = UserRole.Developer
         };
 
-        await _client.PostAsJsonAsync("/User", body);
+        await Client.PostAsJsonAsync("/User", body);
 
         var duplicate = new
         {
@@ -83,7 +76,7 @@ public class CreateUserEndpointTests : IClassFixture<CustomWebApplicationFactory
             role = UserRole.Developer
         };
 
-        var response = await _client.PostAsJsonAsync("/User", duplicate);
+        var response = await Client.PostAsJsonAsync("/User", duplicate);
 
         response.StatusCode.Should().Be(HttpStatusCode.Conflict);
     }
