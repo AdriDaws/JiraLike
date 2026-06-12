@@ -18,7 +18,7 @@ public class User
     public User(string username, string email, string hashedPassword, string passwordSalt, UserRole role)
     {
         Id = Guid.NewGuid();
-        CreatedAt = DateTime.Now;
+        CreatedAt = DateTime.UtcNow;
         UpdatedAt = CreatedAt;
         Username = username ?? throw new ArgumentNullException(nameof(username));
         Email = email ?? throw new ArgumentNullException(nameof(email));
@@ -33,7 +33,7 @@ public class User
             throw new ArgumentNullException(nameof(username));
 
         Username = username;
-        UpdatedAt = DateTime.Now;
+        UpdatedAt = DateTime.UtcNow;
     }
 
     public void UpdatePassword(string hashedPassword, string passwordSalt)
@@ -46,24 +46,24 @@ public class User
 
         HashedPassword = hashedPassword;
         PasswordSalt = passwordSalt;
-        UpdatedAt = DateTime.Now;
+        UpdatedAt = DateTime.UtcNow;
     }
 
     public void UpdateToAdmin()
     {
         Role = UserRole.Admin;
-        UpdatedAt = DateTime.Now;
+        UpdatedAt = DateTime.UtcNow;
     }
 
     public void UpdateToDeveloper()
     {
         Role = UserRole.Developer;
-        UpdatedAt = DateTime.Now;
+        UpdatedAt = DateTime.UtcNow;
     }
 
     public void UpdateToManager()
     {
         Role = UserRole.Manager;
-        UpdatedAt = DateTime.Now;
+        UpdatedAt = DateTime.UtcNow;
     }
 }

@@ -19,6 +19,7 @@ public class ExceptionHandlingMiddleware(RequestDelegate next)
             {
                 ValidationException ve => (HttpStatusCode.BadRequest, string.Join("; ", ve.Errors.Select(e => e.ErrorMessage))),
                 ConflictException ce => (HttpStatusCode.Conflict, ce.Message), 
+                NotFoundException ne => (HttpStatusCode.NotFound, ne.Message),
                 _ => (HttpStatusCode.InternalServerError, "An unexpected error occurred.")
             };
 

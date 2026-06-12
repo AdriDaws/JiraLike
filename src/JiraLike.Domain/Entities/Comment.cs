@@ -16,7 +16,7 @@ internal class Comment
     public Comment(Guid ticketId, Guid userId, Guid? previousCommentId, string content)
     {
         Id = Guid.NewGuid();
-        CreatedAt = DateTime.Now;
+        CreatedAt = DateTime.UtcNow;
         UpdatedAt = CreatedAt;
         TicketId = ticketId;
         UserId = userId;
@@ -30,6 +30,6 @@ internal class Comment
             throw new ArgumentNullException(nameof(content));
 
         Content = content;
-        UpdatedAt = DateTime.Now;
+        UpdatedAt = DateTime.UtcNow;
     }
 }

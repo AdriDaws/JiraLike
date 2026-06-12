@@ -18,7 +18,7 @@ internal class Project
     public Project(Guid clientId, string title, string description, DateOnly dueDate)
     {
         Id = Guid.NewGuid();
-        CreatedAt = DateTime.Now;
+        CreatedAt = DateTime.UtcNow;
         UpdatedAt = CreatedAt;
         ClientId = clientId;
         Title = title ?? throw new ArgumentNullException(nameof(title));
@@ -35,13 +35,13 @@ internal class Project
         if (string.IsNullOrEmpty(description))
             throw new ArgumentNullException(nameof(description));
 
-        if (dueDate < DateOnly.FromDateTime(DateTime.Now))
+        if (dueDate < DateOnly.FromDateTime(DateTime.UtcNow))
             throw new ArgumentException("Due date cannot be in the past");
 
         Title = title;
         Description = description;
         DueDate = dueDate;
-        UpdatedAt = DateTime.Now;
+        UpdatedAt = DateTime.UtcNow;
     }
 
     public void UpdateStatus(ProjectStatus status)
@@ -50,6 +50,6 @@ internal class Project
             throw new ArgumentException("Project status cannot be changed from done or cancelled");
 
         Status = status;
-        UpdatedAt = DateTime.Now;
+        UpdatedAt = DateTime.UtcNow;
     }
 }

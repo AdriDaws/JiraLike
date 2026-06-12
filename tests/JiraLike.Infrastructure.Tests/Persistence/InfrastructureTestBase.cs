@@ -20,6 +20,7 @@ public abstract class InfrastructureTestBase : IAsyncLifetime
 
         Context = new AppDbContext(options);
         await Context.Database.EnsureCreatedAsync();
+        await Context.Users.ExecuteDeleteAsync();
     }
 
     public async Task DisposeAsync()
