@@ -2,8 +2,16 @@
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
   </Folder>
-  <Project Path="JiraLike.API/JiraLike.API.csproj" />
-  <Project Path="JiraLike.Application/JiraLike.Application.csproj" />
-  <Project Path="JiraLike.Domain/JiraLike.Domain.csproj" />
-  <Project Path="JiraLike.Infrastructure/JiraLike.Infrastructure.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/JiraLike.API/JiraLike.API.csproj" />
+    <Project Path="src/JiraLike.Application/JiraLike.Application.csproj" />
+    <Project Path="src/JiraLike.Domain/JiraLike.Domain.csproj" />
+    <Project Path="src/JiraLike.Infrastructure/JiraLike.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/JiraLike.API.Tests/JiraLike.API.Tests.csproj" />
+    <Project Path="tests/JiraLike.Application.Tests/JiraLike.Application.Tests.csproj" />
+    <Project Path="tests/JiraLike.Domain.Tests/JiraLike.Domain.Tests.csproj" />
+    <Project Path="tests/JiraLike.Infrastructure.Tests/JiraLike.Infrastructure.Tests.csproj" />
+  </Folder>
 </Solution>
