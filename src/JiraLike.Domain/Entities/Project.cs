@@ -46,7 +46,7 @@ internal class Project
 
     public void UpdateStatus(ProjectStatus status)
     {
-        if (Status == ProjectStatus.Done || Status == ProjectStatus.Cancelled)
+        if (Status == ProjectStatus.Done || Status == ProjectStatus.Canceled)
             throw new ArgumentException("Project status cannot be changed from done or cancelled");
 
         Status = status;

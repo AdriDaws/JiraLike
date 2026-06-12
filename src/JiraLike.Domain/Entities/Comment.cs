@@ -24,7 +24,7 @@ internal class Comment
         Content = content ?? throw new ArgumentNullException(nameof(content));
     }
 
-    public void Update(string content)
+    public void UpdateContent(string content)
     {
         if (string.IsNullOrEmpty(content))
             throw new ArgumentNullException(nameof(content));

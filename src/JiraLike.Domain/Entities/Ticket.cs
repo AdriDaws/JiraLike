@@ -50,7 +50,7 @@ internal class Ticket
 
     public void UpdateStatus(TicketStatus status)
     {
-        if (Status == TicketStatus.Done || Status == TicketStatus.Cancelled)
+        if (Status == TicketStatus.Done || Status == TicketStatus.Canceled)
             throw new ArgumentException("Ticket status cannot be changed from done or cancelled");
 
         Status = status;

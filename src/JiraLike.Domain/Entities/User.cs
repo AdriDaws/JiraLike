@@ -48,13 +48,13 @@ public class User
         PasswordSalt = passwordSalt;
         UpdatedAt = DateTime.Now;
     }
-    
+
     public void UpdateToAdmin()
     {
         Role = UserRole.Admin;
         UpdatedAt = DateTime.Now;
     }
-    
+
     public void UpdateToDeveloper()
     {
         Role = UserRole.Developer;
