@@ -2,12 +2,13 @@
 using JiraLike.Domain.Entities;
 using JiraLike.Domain.Enums;
 using JiraLike.Infrastructure.Persistence.Repositories;
+using JiraLike.Infrastructure.Tests.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 
 namespace JiraLike.Infrastructure.Tests.Persistence.Repositories;
 
-public class UserRepositoryTests : InfrastructureTestBase
+public class UserRepositoryTests(PostgreSqlFixture fixture) : InfrastructureTestBase(fixture)
 {
     private UserRepository CreateRepository() => new(Context);
 

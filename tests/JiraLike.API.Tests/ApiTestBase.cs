@@ -13,6 +13,7 @@ public abstract class ApiTestBase(CustomWebApplicationFactory factory) : IClassF
         using var scope = factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
         await db.Users.ExecuteDeleteAsync();
+        await db.Clients.ExecuteDeleteAsync();
     }
 
     public Task DisposeAsync() => Task.CompletedTask;

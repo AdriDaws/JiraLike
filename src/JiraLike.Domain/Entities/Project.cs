@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace JiraLike.Domain.Entities;
 
-internal class Project
+public class Project
 {
     [Key]
     public Guid Id { get; init; }

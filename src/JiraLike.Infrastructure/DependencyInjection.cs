@@ -6,6 +6,7 @@ using JiraLike.Infrastructure.Security;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
+using JiraLike.Application.Clients.Interfaces;
 
 namespace JiraLike.Infrastructure;
 
@@ -23,6 +24,7 @@ public static class DependencyInjection
         }
 
         services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IClientRepository, ClientRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddSingleton<IPasswordHasher, PasswordHasher>();
 

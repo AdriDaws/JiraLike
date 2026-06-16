@@ -4,14 +4,15 @@ using Npgsql;
 
 namespace JiraLike.Infrastructure.Tests.Persistence;
 
-public abstract class InfrastructureTestBase : IAsyncLifetime
+[Collection("PostgreSql")]
+public abstract class InfrastructureTestBase(PostgreSqlFixture fixture) : IAsyncLifetime
 {
     private NpgsqlConnection _connection = null!;
     protected AppDbContext Context = null!;
 
     public async Task InitializeAsync()
     {
-        _connection = new NpgsqlConnection("Host=localhost;Port=5432;Database=jira_like_test;Username=postgres;Password=postgres");
+        _connection = new NpgsqlConnection(fixture.ConnectionString);
         await _connection.OpenAsync();
 
         var options = new DbContextOptionsBuilder<AppDbContext>()
@@ -21,6 +22,7 @@ public abstract class InfrastructureTestBase : IAsyncLifetime
         Context = new AppDbContext(options);
         await Context.Database.EnsureCreatedAsync();
         await Context.Users.ExecuteDeleteAsync();
+        await Context.Clients.ExecuteDeleteAsync();
     }
 
     public async Task DisposeAsync()

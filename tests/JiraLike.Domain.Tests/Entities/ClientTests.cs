@@ -27,9 +27,8 @@ public class ClientTests
     {
         var client = new Client("John Doe", "john.doe@example.com");
 
-        client.Update("Jane Doe", "jane.doe@example.com");
+        client.Update("Jane Doe");
 
         client.Name.Should().Be("Jane Doe");
-        client.Email.Should().Be("jane.doe@example.com");
     }
 }
