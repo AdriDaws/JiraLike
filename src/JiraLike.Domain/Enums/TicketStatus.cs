@@ -1,6 +1,6 @@
 ﻿namespace JiraLike.Domain.Enums;
 
-internal enum TicketStatus
+public enum TicketStatus
 {
     Todo,
     InProgress,

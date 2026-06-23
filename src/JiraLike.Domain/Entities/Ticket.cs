@@ -2,7 +2,7 @@
 
 namespace JiraLike.Domain.Entities;
 
-internal class Ticket
+public class Ticket
 {
     public Guid Id { get; init; }
     public DateTime CreatedAt { get; init; }
@@ -15,7 +15,7 @@ internal class Ticket
     public TicketStatus Status { get; private set; }
     public TicketPriorityLevel PriorityLevel { get; private set; }
 
-    public Ticket(Guid projectId, Guid assignedUserId, Guid authorId, string title, string description, TicketPriorityLevel ticketPriorityLevel)
+    public Ticket(Guid projectId, Guid assignedUserId, Guid authorId, string title, string description, TicketPriorityLevel priorityLevel)
     {
         Id = Guid.NewGuid();
         CreatedAt = DateTime.UtcNow;
@@ -26,7 +26,7 @@ internal class Ticket
         Title = title ?? throw new ArgumentNullException(nameof(title));
         Description = description ?? throw new ArgumentNullException(nameof(description));
         Status = TicketStatus.Todo;
-        PriorityLevel = ticketPriorityLevel;
+        PriorityLevel = priorityLevel;
     }
 
     public void Update(string title, string description)

@@ -23,6 +23,9 @@ public abstract class InfrastructureTestBase(PostgreSqlFixture fixture) : IAsync
         await Context.Database.EnsureCreatedAsync();
         await Context.Users.ExecuteDeleteAsync();
         await Context.Clients.ExecuteDeleteAsync();
+        await Context.Projects.ExecuteDeleteAsync();
+        await Context.Tickets.ExecuteDeleteAsync();
+        await Context.Comments.ExecuteDeleteAsync();
     }
 
     public async Task DisposeAsync()

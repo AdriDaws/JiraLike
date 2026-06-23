@@ -31,9 +31,9 @@ public class UserController(IMediator mediator) : ControllerBase
 
     [HttpGet]
     [ProducesResponseType(typeof(IEnumerable<UserDto>), StatusCodes.Status200OK)]
-    public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
+    public async Task<IActionResult> GetUsers(CancellationToken cancellationToken)
     {
-        var users = await mediator.Send(new GetAllUsersQuery(), cancellationToken);
+        var users = await mediator.Send(new GetUsersQuery(), cancellationToken);
         return Ok(users);
     }
 

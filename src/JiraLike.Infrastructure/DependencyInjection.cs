@@ -7,6 +7,9 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
 using JiraLike.Application.Clients.Interfaces;
+using JiraLike.Application.Projects.Interfaces;
+using JiraLike.Application.Tickets.Interfaces;
+using JiraLike.Application.Comments.Interfaces;
 
 namespace JiraLike.Infrastructure;
 
@@ -25,6 +28,9 @@ public static class DependencyInjection
 
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IClientRepository, ClientRepository>();
+        services.AddScoped<IProjectRepository, ProjectRepository>();
+        services.AddScoped<ITicketRepository, TicketRepository>();
+        services.AddScoped<ICommentRepository, CommentRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddSingleton<IPasswordHasher, PasswordHasher>();
 

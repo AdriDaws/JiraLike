@@ -3,4 +3,4 @@ using JiraLike.Application.Users.DTOs;
 
 namespace JiraLike.Application.Users.Queries;
 
-public record GetAllUsersQuery : IRequest<List<UserDto>>;
+public record GetUsersQuery : IRequest<List<UserDto>>;

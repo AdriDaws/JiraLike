@@ -2,7 +2,7 @@
 
 namespace JiraLike.Domain.Entities;
 
-internal class Comment
+public class Comment
 {
     [Key]
     public Guid Id { get; init; }

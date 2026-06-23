@@ -2,4 +2,4 @@ using MediatR;
 
 namespace JiraLike.Application.Projects.Commands;
 
-public record DeleteProjectCommand(Guid Id) : IRequest<Unit>;
+public record CancelProjectByIdCommand(Guid Id) : IRequest<Unit>;

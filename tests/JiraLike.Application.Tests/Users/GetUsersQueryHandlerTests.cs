@@ -21,7 +21,7 @@ public class GetUsersQueryHandlerTests : ApplicationTestBase
         UserRepository.Setup(x => x.GetAllAsync(It.IsAny<CancellationToken>())).ReturnsAsync(users);
 
         var sut = new GetUsersQueryHandler(UserRepository.Object);
-        var query = new GetAllUsersQuery();
+        var query = new GetUsersQuery();
 
         var result = await sut.Handle(query, CancellationToken.None);
 
